@@ -1,5 +1,19 @@
 [
   {
+    "id": "near-me-searches",
+    "category": "seo",
+    "author": "juan",
+    "date": "2026-11-27",
+    "hero": "/images/blog/near-me-searches.jpg",
+    "heroAlt": "A phone showing a map of nearby restaurants on a city street",
+    "en": {
+      "slug": "win-restaurants-near-me-searches"
+    },
+    "es": {
+      "slug": "ganar-busquedas-restaurantes-cerca-de-mi"
+    }
+  },
+  {
     "id": "claim-restaurant-google",
     "category": "seo",
     "author": "juan",

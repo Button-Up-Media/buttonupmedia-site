@@ -1048,7 +1048,7 @@
     },
     {
       "id": "near-me-searches",
-      "status": "ready",
+      "status": "published",
       "category": "seo",
       "author": "juan",
       "heroQuery": "hand holding a phone searching restaurants near me in an american city street",
@@ -1070,7 +1070,8 @@
           "https://www.buttonupmedia.com/es/blog/seo-local-restaurante-miami"
         ]
       },
-      "heroAlt": "A phone showing a map of nearby restaurants on a city street"
+      "heroAlt": "A phone showing a map of nearby restaurants on a city street",
+      "publishedDate": "2026-11-27"
     },
     {
       "id": "ai-overviews",
