@@ -620,3 +620,9 @@ html.v3-light .bum-consent__short a { color: #14110c !important; }
 @media (max-width: 370px) {
   html[lang] .lib-nav-brand img { width: 104px; }
 }
+
+/* Phones with the tab bar: the cookie notice floats just above it, so the
+   "Book a call" button is never covered on a first visit. */
+@media (max-width: 700px) {
+  html[lang].v3-has-tabs .bum-consent { bottom: calc(var(--v3-tab-h) + env(safe-area-inset-bottom, 0px) + 8px) !important; }
+}

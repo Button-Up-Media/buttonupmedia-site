@@ -105,7 +105,11 @@ if (window.lucide && typeof lucide.createIcons === "function") {
 
     pushConsent(nextState);
     window.dispatchEvent(new CustomEvent("bum:consent-choice", { detail: { mode, state: nextState } }));
-    window.location.reload();
+    // No page reload: Google tags pick up the consent update right away, and
+    // every later page reads the saved choice on load. Reloading used to throw
+    // visitors back to the top of the page they were reading.
+    const banner = document.getElementById(bannerId);
+    if (banner) banner.remove();
   };
 
   const renderBanner = () => {
