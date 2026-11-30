@@ -209,10 +209,11 @@ const caseSitemapEntries = await buildCases(root, outDir);
 // Google Ads, call tracking) are ~400KB of script that otherwise competes with
 // the hero image on slow phones; that alone put mobile LCP at 6 to 8 seconds.
 // Anything pushed to dataLayer before it loads (booking clicks, scan starts)
-// is queued and processed when GTM starts.
+// is queued and processed when GTM starts. GTM only loads on the live host,
+// so local test runs and preview deploys never reach GA4.
 {
   const GTM_RE = /<script>\(function\(w,d,s,l,i\)\{w\[l\]=w\[l\]\|\|\[\];w\[l\]\.push\(\{'gtm\.start':\s*new Date\(\)\.getTime\(\),event:'gtm\.js'\}\);var f=d\.getElementsByTagName\(s\)\[0\],\s*j=d\.createElement\(s\),dl=l!='dataLayer'\?'&l='\+l:'';j\.async=true;j\.src=\s*'https:\/\/www\.googletagmanager\.com\/gtm\.js\?id='\+i\+dl;f\.parentNode\.insertBefore\(j,f\);\s*\}\)\(window,document,'script','dataLayer','(GTM-[A-Z0-9]+)'\);<\/script>/;
-  const delayed = (id) => `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});function go(){if(w.__bumGtmLoaded)return;w.__bumGtmLoaded=true;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}function later(){setTimeout(function(){if('requestIdleCallback' in w)requestIdleCallback(go,{timeout:2000});else go();},1500);}if(d.readyState==='complete')later();else w.addEventListener('load',later,{once:true});['pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true});});})(window,document,'script','dataLayer','${id}');</script>`;
+  const delayed = (id) => `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});function go(){if(w.__bumGtmLoaded||location.hostname!=='www.buttonupmedia.com')return;w.__bumGtmLoaded=true;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}function later(){setTimeout(function(){if('requestIdleCallback' in w)requestIdleCallback(go,{timeout:2000});else go();},1500);}if(d.readyState==='complete')later();else w.addEventListener('load',later,{once:true});['pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true});});})(window,document,'script','dataLayer','${id}');</script>`;
   let swapped = 0;
   const walkGtm = async (dir) => {
     for (const entry of await readdir(dir, { withFileTypes: true })) {

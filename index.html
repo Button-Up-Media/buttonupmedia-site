@@ -88,6 +88,9 @@
       function shouldLoadGtm() {
         // Opt-out model: load GTM for every visitor unless they have opted out.
         // Consent Mode (set above) governs what GTM/GA may store.
+        // Only on the live site: local test runs and preview deploys must never
+        // reach GA4 (they were being counted as bookings).
+        if (location.hostname !== "www.buttonupmedia.com") return false;
         try {
           if (sessionStorage.getItem(rejectKey) === "1") return false;
         } catch (error) {}
