@@ -328,6 +328,52 @@ const DO_IT_FOR_YOU = {
   'ugc-customer-photos': { en: 'Want us to run your Instagram for you?', es: '¿Prefiere que manejemos su Instagram nosotros?' },
 };
 
+// "What Button Up charges" box near the top of the pricing post. Readers of this
+// post are price shopping, which is close to buying, so they see our own range
+// and what it includes before the long read. The range is the one the social
+// media page FAQ already publishes; inclusions mirror that page's service list.
+const PRICE_BOX = {
+  p1: {
+    en: {
+      kicker: 'What Button Up charges',
+      num: '$1,500 to $5,000', per: 'a month',
+      note: 'Where you land depends on how much content and management your restaurant needs. Juan, our co-founder, gives you an exact number on a free 30-minute call.',
+      incH: 'Our social media service includes',
+      inc: ['Video and photo shoots at your restaurant', 'A monthly content calendar you approve', 'Posting, plus replies to comments and DMs', 'Captions and replies in English, Spanish or both', 'No long-term contracts'],
+      call: 'Or call (786) 740-9499',
+    },
+    es: {
+      kicker: 'Lo que cobra Button Up',
+      num: '$1,500 a $5,000', per: 'al mes',
+      note: 'El precio depende de cuánto contenido y manejo necesita tu restaurante. Juan, nuestro cofundador, te da un número exacto en una llamada gratis de 30 minutos.',
+      incH: 'Nuestro servicio de redes sociales incluye',
+      inc: ['Sesiones de video y foto en tu restaurante', 'Un calendario de contenido mensual que tú apruebas', 'Publicaciones y respuestas a comentarios y mensajes', 'Textos y respuestas en inglés, español o ambos', 'Sin contratos a largo plazo'],
+      call: 'O llame al (786) 740-9499',
+    },
+  },
+};
+
+function priceBox(lang, postId) {
+  const box = PRICE_BOX[postId] && PRICE_BOX[postId][lang];
+  if (!box) return '';
+  const t = T[lang];
+  return `<aside class="bp-price bp-rise" aria-labelledby="bp-price-k">
+            <div class="bp-price-main">
+              <p class="bp-price-kicker" id="bp-price-k">${esc(box.kicker)}</p>
+              <p class="bp-price-num">${esc(box.num)} <span>${esc(box.per)}</span></p>
+              <p class="bp-price-note">${esc(box.note)}</p>
+            </div>
+            <div class="bp-price-inc">
+              <p class="bp-price-inc-h">${esc(box.incH)}</p>
+              <ul>${box.inc.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+            </div>
+            <div class="bp-price-act">
+              <a href="${t.contact}" class="btn btn-primary">${esc(t.fcBtn)} ${ARROW}</a>
+              <a href="tel:+17867409499" class="bp-price-tel">${esc(box.call)}</a>
+            </div>
+          </aside>`;
+}
+
 function founderCta(lang, postId) {
   const t = T[lang];
   const j = AUTHORS.juan;
@@ -492,6 +538,26 @@ const POST_CSS = `
     .bp-foundercta-act { display: grid; gap: 10px; justify-items: center; flex: none; }
     .bp-foundercta-alt { font-size: 0.9rem; font-weight: 600; color: var(--text-head); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(226,168,77,0.6); }
     @media (max-width: 540px) { .bp-foundercta { gap: 14px; } .bp-foundercta .btn { width: 100%; justify-content: center; height: auto; min-height: 52px; padding-top: 10px; padding-bottom: 10px; text-align: center; } .bp-foundercta-act { width: 100%; justify-items: stretch; } .bp-foundercta-alt { text-align: center; } }
+    /* "What Button Up charges" box (pricing post only). Selectors carry .bp-price
+       plus the element so they outrank the article p/li sizes here and in v3.css
+       (html.v3-light .bp-body p, li). */
+    .bp-body .bp-price { margin: 1.8em 0; padding: 24px 26px; border-radius: 18px; border: 1px solid rgba(226,168,77,0.34); background: linear-gradient(135deg, rgba(226,168,77,0.14), rgba(208,106,80,0.05)), var(--bg-2); display: grid; grid-template-columns: 1.12fr 1fr; gap: 20px 28px; }
+    .bp-body .bp-price p.bp-price-kicker { margin: 0; font-family: var(--font-display); font-size: 0.74rem; line-height: 1.3; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+    .bp-body .bp-price p.bp-price-num { font-family: var(--font-display); font-size: clamp(1.7rem, 4.4vw, 2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--text-head); margin: 8px 0 0; }
+    .bp-body .bp-price p.bp-price-num span { font-size: 1rem; font-weight: 700; letter-spacing: 0; color: var(--text-dim); white-space: nowrap; }
+    .bp-body .bp-price p.bp-price-note { font-size: 0.95rem; line-height: 1.55; margin: 10px 0 0; color: var(--text-dim); }
+    .bp-body .bp-price p.bp-price-inc-h { margin: 0 0 8px; font-family: var(--font-display); font-size: 0.96rem; line-height: 1.4; font-weight: 800; color: var(--text-head); }
+    .bp-body .bp-price .bp-price-inc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .bp-body .bp-price .bp-price-inc li { position: relative; margin: 0; padding-left: 26px; font-size: 0.95rem; line-height: 1.45; color: var(--text-dim); }
+    .bp-body .bp-price .bp-price-inc li::before { content: ""; position: absolute; left: 3px; top: 0.2em; width: 6px; height: 11px; border: solid var(--gold); border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+    .bp-body .bp-price-act { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-top: 18px; border-top: 1px solid rgba(226,168,77,0.25); }
+    .bp-body .bp-price-act .btn { flex: none; }
+    .bp-body .bp-price-tel { font-size: 0.92rem; font-weight: 600; color: var(--text-head); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(226,168,77,0.6); }
+    @media (max-width: 640px) {
+      .bp-body .bp-price { grid-template-columns: 1fr; padding: 20px 18px; gap: 18px; }
+      .bp-body .bp-price-act { flex-direction: column; align-items: stretch; text-align: center; }
+      .bp-body .bp-price-act .btn { width: 100%; justify-content: center; height: auto; min-height: 52px; padding-top: 10px; padding-bottom: 10px; text-align: center; }
+    }
     /* time-delayed CTA popup */
     .bp-cta-pop[hidden] { display: none; }
     .bp-cta-pop { position: fixed; inset: 0; z-index: 1300; display: grid; place-items: center; padding: 20px; }
@@ -807,6 +873,7 @@ ${nav(lang)}
       <div class="bp-body">
         <div class="bp-narrow">
           ${takeaways}
+          ${priceBox(lang, view.post.id)}
           ${toc}
           ${content.intro || ''}
           ${sections}

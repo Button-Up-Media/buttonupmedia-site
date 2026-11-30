@@ -2273,6 +2273,7 @@ if (document.readyState === "loading") {
     if (el.closest(".bp-midcta")) return "mid_article_grader";
     if (el.closest(".bp-foundercta")) return "founder_cta";
     if (el.closest(".cs-ask")) return "case_mid";
+    if (el.closest(".bp-price")) return "blog_price";
     // hp2-cta-scene is the closing conversion panel on the homepage and the
     // social-media service page. Without it the site's largest CTA reports as
     // the generic "page" bucket, which is indistinguishable from a stray link.
