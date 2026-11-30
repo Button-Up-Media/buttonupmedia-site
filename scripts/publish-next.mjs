@@ -66,7 +66,15 @@ try {
   const haveWebps = (await Promise.all(webps.map(exists))).every(Boolean);
   execSync('git add blog/posts.json blog/calendar.json' + (haveWebps ? ' ' + webps.join(' ') : ''), { cwd: root, stdio: 'inherit' });
   execSync(`git commit -q -m ${JSON.stringify('Publish blog post: ' + next.id)}`, { cwd: root, stdio: 'inherit' });
-  execSync('git push origin main', { cwd: root, stdio: 'inherit' });
+  // Push whatever branch this checkout is on to main, the branch Vercel deploys.
+  // The working tree is not always on main (it has sat on redesign-v3), and a
+  // plain `git push origin main` then pushes a stale local main and the new post
+  // never goes live. A non-fast-forward push fails loudly here instead.
+  execSync('git push origin HEAD:main', { cwd: root, stdio: 'inherit' });
+  try {
+    const branch = execSync('git rev-parse --abbrev-ref HEAD', { cwd: root }).toString().trim();
+    if (branch && branch !== 'main' && branch !== 'HEAD') execSync(`git push origin ${branch}`, { cwd: root, stdio: 'inherit' });
+  } catch (e) { /* keeping the working branch's remote copy in step is best effort */ }
 } catch (e) {
   fail(`build/commit/push failed: ${e.message}`);
 }
