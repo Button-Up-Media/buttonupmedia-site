@@ -164,6 +164,14 @@ const T = {
     areaLink: (n) => `Restaurant marketing in ${n}`,
     crumbs: 'Breadcrumb', tapSound: 'Tap to play with sound',
     clipLabel: (client, chip) => `${client} case study, ${chip}`,
+    // booking block in the middle of every case study
+    ask: {
+      h: 'Want this for your restaurant?',
+      p: 'Book a free 30-minute call with Juan, our co-founder. He will look at how your restaurant shows up online today and tell you where he would start.',
+      faceAlt: 'Juan Hernandez, co-founder of Button Up Media',
+      rating: '5.0 on Google, 11 reviews', noContract: 'No long-term contracts',
+      call: 'Or call (786) 740-9499',
+    },
   },
   es: {
     htmlLang: 'es', ogLocale: 'es_US', ogLocaleAlt: 'en_US',
@@ -189,6 +197,13 @@ const T = {
     areaLink: (n) => `Marketing para restaurantes en ${n}`,
     crumbs: 'Ruta de navegación', tapSound: 'Toca para verlo con sonido',
     clipLabel: (client, chip) => `Caso de éxito de ${client}, ${chip}`,
+    ask: {
+      h: '¿Quieres esto para tu restaurante?',
+      p: 'En una llamada gratis de 30 minutos, Juan, nuestro cofundador, revisa cómo aparece hoy tu restaurante en línea y te dice por dónde empezaría.',
+      faceAlt: 'Juan Hernandez, cofundador de Button Up Media',
+      rating: '5,0 en Google, 11 reseñas', noContract: 'Sin contratos a largo plazo',
+      call: 'O llame al (786) 740-9499',
+    },
   },
 };
 
@@ -430,6 +445,28 @@ const PAGE_CSS = `
     .cs-site-title { font-size: 1.5rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.035em; color: var(--text-head); }
     .cs-site-body { font-size: 1rem; line-height: 1.6; color: var(--cs-dim); }
     .cs-site-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 0.9375rem; font-weight: 700; color: var(--gold); }
+
+    /* mid-page booking block: readers spend minutes on these pages, so ask
+       for the call right after the results instead of only at the very end */
+    .cs-ask { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px 24px; align-items: center; margin-top: 72px; padding: 26px 28px; border-radius: 28px; background: var(--cs-e1); border: 1px solid rgba(226,168,77,0.28); }
+    .cs-ask-face { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(226,168,77,0.55); }
+    .cs-ask h2 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; color: var(--text-head); }
+    .cs-ask-copy > p { margin-top: 8px; max-width: 58ch; font-size: 1rem; line-height: 1.55; color: var(--cs-dim); }
+    .cs-ask-trust { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 0.875rem; color: var(--cs-soft); }
+    .cs-ask-trust b { color: #F4B63F; font-weight: 400; letter-spacing: 0.06em; margin-right: 6px; }
+    .cs-ask-act { display: grid; gap: 10px; justify-items: center; }
+    .cs-ask-call { font-size: 0.9375rem; font-weight: 600; color: var(--cs-warm); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(246,240,230,0.35); }
+    .cs-ask-call:hover { text-decoration-color: var(--gold); }
+    @media (max-width: 899px) {
+      .cs-ask { grid-template-columns: auto minmax(0, 1fr); padding: 22px; }
+      .cs-ask-act { grid-column: 1 / -1; justify-items: stretch; }
+      .cs-ask-act .btn { width: 100%; height: auto; min-height: 52px; padding-top: 10px; padding-bottom: 10px; justify-content: center; text-align: center; }
+      .cs-ask-call { text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .cs-ask { grid-template-columns: minmax(0, 1fr); border-radius: 24px; }
+      .cs-ask-face { width: 60px; height: 60px; }
+    }
 
     /* closing CTA: flat panel (shared.css .cta-banner glows switched off) */
     .cs-close { padding: 72px 0 72px; }
@@ -1676,6 +1713,22 @@ ${inner}
       ? [['walk', !!c.walkthrough, walkSec], ['situation', true, situationSec], ['built', true, builtSec], ['quote', !!q, quoteSec]]
       : [['reels', !!c.reels, reelsSec], ['analysis', !!c.analysis, analysisSec], ['situation', true, situationSec], ['steps', true, stepsSec], ['results', true, resultsSec], ['quote', !!q, quoteSec]];
   const sections = plan.filter(([, on]) => on);
+  const ask = t.ask;
+  const askBlock = `
+    <aside class="cs-ask" aria-labelledby="cs-ask-h">
+      <img class="cs-ask-face" src="/media/author-juan.webp" alt="${escAttr(ask.faceAlt)}" width="512" height="512" loading="lazy" decoding="async" />
+      <div class="cs-ask-copy">
+        <h2 id="cs-ask-h">${esc(ask.h)}</h2>
+        <p>${esc(ask.p)}</p>
+        <p class="cs-ask-trust"><span><b aria-hidden="true">★★★★★</b>${esc(ask.rating)}</span><span>${esc(ask.noContract)}</span></p>
+      </div>
+      <div class="cs-ask-act">
+        <a href="${t.contact}" class="btn btn-primary cs-btn">${esc(t.primary)} ${ICON.arrow}</a>
+        <a class="cs-ask-call" href="tel:+17867409499">${esc(ask.call)}</a>
+      </div>
+    </aside>`;
+  // the ask goes after the second section (after the first if a page has only one)
+  const askAfter = Math.min(1, sections.length - 1);
 
   const aHref = areaHref(c);
   const links = [
@@ -1762,7 +1815,7 @@ ${renderHero(c, t)}
         ${sections.map(([k]) => `<li><a href="#${ids[k]}">${esc(t.nav[k])}</a></li>`).join('\n        ')}
       </ul>
     </nav>
-${sections.map(([, , fn]) => fn()).join('\n')}
+${sections.map(([, , fn], i) => fn() + (i === askAfter ? askBlock : '')).join('\n')}
 
     <div class="cs-links">
       ${links}

@@ -51,6 +51,7 @@ const T = {
     home: 'Home', blog: 'Blog', faq: 'Frequently asked questions', takeaways: 'The short version',
     tocTitle: 'In this article', tocAria: 'On this page',
     fcStrong: 'Talk to us about your restaurant', fcSpan: "Juan, our co-founder, can go over this with you on a free 30-minute call. There's no obligation to sign up.", fcBtn: 'Book a free call with Juan',
+    fcSpanDify: "We film and post Reels for restaurants. Watch some we've made, or book a free 30-minute call with Juan, our co-founder.", reelsLink: "Watch Reels we've made", reelsUrl: '/socialmediamarketing#reels',
     keepReading: 'Keep reading', minRead: (n) => `${n} min read`, articles: (n) => `${n} ${n === 1 ? 'article' : 'articles'}`,
     all: 'All', latest: 'Latest articles', featured: 'Featured', latestStory: 'Latest story', read: 'Read the article',
     empty: 'No articles in this category yet. Check back soon.',
@@ -70,6 +71,7 @@ const T = {
     home: 'Inicio', blog: 'Blog', faq: 'Preguntas frecuentes', takeaways: 'En resumen',
     tocTitle: 'En este artículo', tocAria: 'En esta página',
     fcStrong: 'Hable con nosotros sobre su restaurante', fcSpan: 'Juan, nuestro cofundador, puede revisar esto con usted en una llamada gratis de 30 minutos. No tiene ninguna obligación de contratarnos.', fcBtn: 'Agende una llamada gratis con Juan',
+    fcSpanDify: 'Grabamos y publicamos Reels para restaurantes. Vea algunos que hemos hecho o agende una llamada gratis de 30 minutos con Juan, nuestro cofundador.', reelsLink: 'Vea Reels que hemos hecho', reelsUrl: '/es/marketing-redes-sociales#reels',
     keepReading: 'Sigue leyendo', minRead: (n) => `${n} min de lectura`, articles: (n) => `${n} ${n === 1 ? 'artículo' : 'artículos'}`,
     all: 'Todos', latest: 'Artículos recientes', featured: 'Destacado', latestStory: 'Lo más reciente', read: 'Leer el artículo',
     empty: 'Aún no hay artículos en esta categoría. Vuelva pronto.',
@@ -316,13 +318,27 @@ const CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 // Inline "book a call with our founder" nudge. Juan's face makes the agency feel
 // human; placed mid-article so a reader who is sold can act without scrolling.
-function founderCta(lang) {
+// Social posts about filming and posting get an offer to do it for them, plus a
+// link to Reels we have made (the readers came for ideas they could film).
+const DO_IT_FOR_YOU = {
+  'reel-ideas': { en: 'Want us to film these for you?', es: '¿Prefiere que los grabemos nosotros?' },
+  'tiktok-first-30-days': { en: 'Want us to film your TikToks for you?', es: '¿Prefiere que grabemos sus TikToks nosotros?' },
+  'how-often-post': { en: 'Want us to run your Instagram for you?', es: '¿Prefiere que manejemos su Instagram nosotros?' },
+  'instagram-setup': { en: 'Want us to run your Instagram for you?', es: '¿Prefiere que manejemos su Instagram nosotros?' },
+  'ugc-customer-photos': { en: 'Want us to run your Instagram for you?', es: '¿Prefiere que manejemos su Instagram nosotros?' },
+};
+
+function founderCta(lang, postId) {
   const t = T[lang];
   const j = AUTHORS.juan;
+  const dify = DO_IT_FOR_YOU[postId];
+  const strong = dify ? dify[lang] : t.fcStrong;
+  const span = dify ? t.fcSpanDify : t.fcSpan;
+  const reels = dify ? `<a href="${t.reelsUrl}" class="bp-foundercta-alt">${esc(t.reelsLink)}</a>` : '';
   return `<aside class="bp-foundercta bp-rise">
             <div class="bp-foundercta-photo"><img src="${j.photo}" alt="${escAttr(j.name)}, ${esc(lang === 'es' ? j.jobTitleEs : j.jobTitleEn)}" width="66" height="66" loading="lazy" /></div>
-            <div class="bp-foundercta-text"><strong>${esc(t.fcStrong)}</strong><span>${esc(t.fcSpan)}</span></div>
-            <a href="${t.contact}" class="btn btn-primary">${esc(t.fcBtn)} ${ARROW}</a>
+            <div class="bp-foundercta-text"><strong>${esc(strong)}</strong><span>${esc(span)}</span></div>
+            <div class="bp-foundercta-act"><a href="${t.contact}" class="btn btn-primary">${esc(t.fcBtn)} ${ARROW}</a>${reels}</div>
           </aside>`;
 }
 
@@ -473,7 +489,9 @@ const POST_CSS = `
     .bp-foundercta-text strong { display: block; font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-head); }
     .bp-foundercta-text span { display: block; font-size: 0.92rem; line-height: 1.5; color: var(--text-dim); margin-top: 3px; }
     .bp-foundercta .btn { flex: none; }
-    @media (max-width: 540px) { .bp-foundercta { gap: 14px; } .bp-foundercta .btn { width: 100%; justify-content: center; } }
+    .bp-foundercta-act { display: grid; gap: 10px; justify-items: center; flex: none; }
+    .bp-foundercta-alt { font-size: 0.9rem; font-weight: 600; color: var(--text-head); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(226,168,77,0.6); }
+    @media (max-width: 540px) { .bp-foundercta { gap: 14px; } .bp-foundercta .btn { width: 100%; justify-content: center; height: auto; min-height: 52px; padding-top: 10px; padding-bottom: 10px; text-align: center; } .bp-foundercta-act { width: 100%; justify-items: stretch; } .bp-foundercta-alt { text-align: center; } }
     /* time-delayed CTA popup */
     .bp-cta-pop[hidden] { display: none; }
     .bp-cta-pop { position: fixed; inset: 0; z-index: 1300; display: grid; place-items: center; padding: 20px; }
@@ -659,17 +677,18 @@ function renderPost(view, allViews) {
   });
   const hasFaq = (content.faqs || []).length > 0;
 
-  // Two inline CTAs spaced through the article: the founder (with photo) early,
-  // a lighter text nudge later. Both stay out of the way but keep "work with us"
-  // present. The big closing CTA still lives at the end of the page.
-  // Short posts (3-5 sections) still get the grader nudge, after their last
-  // section; the top commercial post (social media cost) has 5 and never showed it.
+  // Two inline CTAs spaced through the article. Blog readers mostly come to do
+  // it themselves (Nov 2026: 355 search clicks in 3 months, 0 leads), so the
+  // first ask is the small one, the free grader, after section 2; the founder
+  // (book a call with Juan) comes later, around two thirds in. Short posts
+  // (3-5 sections) get the founder after their last section. The big closing
+  // CTA still lives at the end of the page.
   const lateIdx = secs.length >= 6 ? Math.min(secs.length - 2, Math.round(secs.length * 0.68))
     : secs.length >= 3 ? secs.length - 1 : -1;
   const sections = secs.map((s, i) => {
     let block = `<h2 id="${ids[i]}">${esc(s.h2)}</h2>\n${s.html}`;
-    if (i === 1) block += '\n' + founderCta(lang);
-    else if (i === lateIdx) block += '\n' + midCta;
+    if (i === 1) block += '\n' + midCta;
+    else if (i === lateIdx) block += '\n' + founderCta(lang, view.post.id);
     return block;
   }).join('\n');
 
