@@ -159,6 +159,20 @@ const I = {
 };
 
 // ---------- chrome from about.html / about-es.html ----------
+
+// Each page's opening line names the agency ("a restaurant marketing agency
+// headquartered in Miami"). Link that phrase to the homepage so every area page
+// points back at it with the words people search. The hub has no such phrase,
+// so it links the company name instead.
+const LEDE_LINK = { en: 'restaurant marketing agency', es: 'agencia de marketing para restaurantes' };
+function ledeHtml(text, t, lang) {
+  const safe = esc(text);
+  for (const phrase of [LEDE_LINK[lang] || LEDE_LINK.en, 'Button Up Media']) {
+    const i = safe.indexOf(esc(phrase));
+    if (i !== -1) return `${safe.slice(0, i)}<a href="${t.homeUrl}">${esc(phrase)}</a>${safe.slice(i + esc(phrase).length)}`;
+  }
+  return safe;
+}
 function absolutize(html) {
   return html.replace(/(\s(?:src|href)=")(?!https?:|\/|#|mailto:|tel:|data:)/g, '$1/');
 }
@@ -212,8 +226,8 @@ const BASE_CSS = `
     .ar-btn svg { width: 16px; height: 16px; flex: none; }
     .ar-dot { width: 13px; height: 13px; border-radius: 50%; border: 3px solid var(--gold); background: var(--bg-0); box-sizing: border-box; flex: none; }
     .ar-dot.--fill { background: var(--text-head); }
-    .ar-copy-link, .ar-rich a { color: var(--gold); text-decoration: underline; text-decoration-color: rgba(226,168,77,0.45); text-underline-offset: 3px; transition: text-decoration-color .2s; }
-    .ar-copy-link:hover, .ar-rich a:hover { text-decoration-color: var(--gold); }
+    .ar-copy-link, .ar-rich a, .ar-lede a { color: var(--gold); text-decoration: underline; text-decoration-color: rgba(226,168,77,0.45); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+    .ar-copy-link:hover, .ar-rich a:hover, .ar-lede a:hover { text-decoration-color: var(--gold); }
     .ar-rich strong { color: var(--text); font-weight: 700; }
     .ar-rise { transform: translateY(16px); transition: transform .7s cubic-bezier(.22,1,.36,1); }
     .ar-rise.is-in { transform: none; }
@@ -899,7 +913,7 @@ function renderArea(c, chrome, available) {
               </ol>
             </nav>
             <h1>${highlightArea(c.h1, c.areaName)}</h1>
-            <p class="ar-lede">${esc(c.answer)}</p>
+            <p class="ar-lede">${ledeHtml(c.answer, t, c.lang)}</p>
             <div class="ar-ctas">
               <a href="${t.contact}" class="btn btn-primary ar-btn">${esc(t.primary)} ${I.arrow}</a>
               <a href="${t.grader}" class="btn ar-btn">${esc(t.graderBtn)}</a>
@@ -1081,7 +1095,7 @@ function renderHub(h, chrome, available) {
         <div class="ar-hub-copy">
           <p class="ar-label">${esc(h.eyebrow)}</p>
           <h1>${esc(h.h1)}</h1>
-          <p class="ar-lede">${esc(h.answer)}</p>
+          <p class="ar-lede">${ledeHtml(h.answer, t, h.lang)}</p>
           <div class="ar-ctas">
             <a href="${t.contact}" class="btn btn-primary ar-btn">${esc(t.primary)} ${I.arrow}</a>
             <a href="${t.grader}" class="btn ar-btn">${esc(t.graderBtn)}</a>

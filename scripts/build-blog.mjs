@@ -720,6 +720,11 @@ function renderPost(view, allViews) {
   const t = T[lang];
   const role = lang === 'es' ? author.jobTitleEs : author.jobTitleEn;
   const bio = lang === 'es' ? author.bioEs : author.bioEn;
+  // The bio names the agency ("a restaurant marketing agency headquartered in
+  // Miami"); link that phrase to the homepage so every post points the
+  // homepage at the search it competes for.
+  const bioPhrase = lang === 'es' ? 'agencia de marketing para restaurantes con sede en Miami' : 'restaurant marketing agency headquartered in Miami';
+  const bioHtml = esc(bio).replace(esc(bioPhrase), `<a href="${lang === 'es' ? '/es' : '/'}">${esc(bioPhrase)}</a>`);
   const enUrl = `${BASE}/blog/${view.post.en.slug}`;
   const esUrl = `${BASE}/es/blog/${view.post.es.slug}`;
   // A few metaTitles already end in "| Button Up"; appending again produced
@@ -890,7 +895,7 @@ ${nav(lang)}
                 <div class="role">${esc(role)}, Button Up Media</div>
               </div>
             </div>
-            <p>${esc(bio)}</p>
+            <p>${bioHtml}</p>
           </div>
         </div>
       </div>
