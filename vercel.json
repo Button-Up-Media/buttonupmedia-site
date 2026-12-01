@@ -709,6 +709,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/restaurant-website-vs-instagram-2026",
+      "destination": "/blog/does-my-restaurant-need-a-website",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/pagina-web-restaurante-vs-instagram-2026",
+      "destination": "/es/blog/mi-restaurante-necesita-pagina-web",
+      "permanent": true
+    },
+    {
       "source": "/blog/restaurant-marketing-agency-brickell",
       "destination": "/restaurant-marketing-brickell",
       "permanent": true

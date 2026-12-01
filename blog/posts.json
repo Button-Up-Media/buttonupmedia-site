@@ -544,19 +544,5 @@
     "es": {
       "slug": "presupuesto-anuncios-google-meta-restaurante-miami"
     }
-  },
-  {
-    "id": "p5",
-    "category": "web",
-    "author": "chris",
-    "date": "2026-06-24",
-    "hero": "/images/blog/p5.jpg",
-    "heroAlt": "A person ordering from a restaurant menu on a laptop and phone in a modern American cafe",
-    "en": {
-      "slug": "restaurant-website-vs-instagram-2026"
-    },
-    "es": {
-      "slug": "pagina-web-restaurante-vs-instagram-2026"
-    }
   }
 ]
