@@ -1,5 +1,19 @@
 [
   {
+    "id": "ai-overviews",
+    "category": "seo",
+    "author": "chris",
+    "date": "2026-12-01",
+    "hero": "/images/blog/ai-overviews.jpg",
+    "heroAlt": "A person using a search app on a phone at a cafe table",
+    "en": {
+      "slug": "google-ai-answers-restaurant"
+    },
+    "es": {
+      "slug": "respuestas-ia-google-restaurante"
+    }
+  },
+  {
     "id": "near-me-searches",
     "category": "seo",
     "author": "juan",

@@ -1075,7 +1075,7 @@
     },
     {
       "id": "ai-overviews",
-      "status": "ready",
+      "status": "published",
       "category": "seo",
       "author": "chris",
       "heroQuery": "person using an ai search app on a phone at a cafe table in america",
@@ -1097,7 +1097,8 @@
           "https://www.buttonupmedia.com/es/blog/restaurante-recomendado-por-chatgpt"
         ]
       },
-      "heroAlt": "A person using a search app on a phone at a cafe table"
+      "heroAlt": "A person using a search app on a phone at a cafe table",
+      "publishedDate": "2026-12-01"
     },
     {
       "id": "remove-fake-review",
