@@ -1,5 +1,19 @@
 [
   {
+    "id": "remove-fake-review",
+    "category": "seo",
+    "author": "chris",
+    "date": "2026-12-04",
+    "hero": "/images/blog/remove-fake-review.jpg",
+    "heroAlt": "A restaurant owner frustrated by an unfair online review",
+    "en": {
+      "slug": "remove-fake-google-review-restaurant"
+    },
+    "es": {
+      "slug": "eliminar-resena-falsa-google-restaurante"
+    }
+  },
+  {
     "id": "ai-overviews",
     "category": "seo",
     "author": "chris",

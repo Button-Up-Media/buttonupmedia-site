@@ -1100,7 +1100,7 @@
     },
     {
       "id": "remove-fake-review",
-      "status": "ready",
+      "status": "published",
       "category": "seo",
       "author": "chris",
       "heroQuery": "person frustrated looking at a phone in an american restaurant",
@@ -1120,7 +1120,8 @@
           "https://www.buttonupmedia.com/es/contacto"
         ]
       },
-      "heroAlt": "A restaurant owner frustrated by an unfair online review"
+      "heroAlt": "A restaurant owner frustrated by an unfair online review",
+      "publishedDate": "2026-12-04"
     },
     {
       "id": "loyalty-program",
