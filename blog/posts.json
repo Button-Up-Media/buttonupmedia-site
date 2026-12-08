@@ -1,5 +1,19 @@
 [
   {
+    "id": "loyalty-program",
+    "category": "strategy",
+    "author": "juan",
+    "date": "2026-12-08",
+    "hero": "/images/blog/loyalty-program.jpg",
+    "heroAlt": "A server helping a regular guest at the restaurant counter",
+    "en": {
+      "slug": "restaurant-loyalty-program-setup"
+    },
+    "es": {
+      "slug": "programa-de-lealtad-restaurante"
+    }
+  },
+  {
     "id": "remove-fake-review",
     "category": "seo",
     "author": "chris",

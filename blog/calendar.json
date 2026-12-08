@@ -1125,7 +1125,7 @@
     },
     {
       "id": "loyalty-program",
-      "status": "ready",
+      "status": "published",
       "category": "strategy",
       "author": "juan",
       "heroQuery": "server handing a loyalty card to a smiling guest in an american cafe",
@@ -1145,7 +1145,8 @@
           "https://www.buttonupmedia.com/es/contacto"
         ]
       },
-      "heroAlt": "A server helping a regular guest at the restaurant counter"
+      "heroAlt": "A server helping a regular guest at the restaurant counter",
+      "publishedDate": "2026-12-08"
     }
   ]
 }
